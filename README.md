@@ -2,6 +2,10 @@
 
 Trang landing page thiệp cưới trực tuyến sang trọng, hiện đại với phong cách thiết kế **Cẩm Thạch - Vàng (`marble_yellow`)**, chuẩn bị chu đáo cho **Lễ Vu Quy** của cô dâu **Dương Hoa** và chú rể **Nguyễn Mạnh**.
 
+- **Thiệp cưới online:** https://manhnguyen1789.github.io/thiep-cuoi-hoa-2026/
+- **Tạo link khách mời hàng loạt:** https://manhnguyen1789.github.io/thiep-cuoi-hoa-2026/tao-link.html
+- **Repository:** https://github.com/ManhNguyen1789/thiep-cuoi-hoa-2026
+
 - **👰 Cô Dâu:** Dương Hoa (DUONG THI HOA)
 - **🤵 Chú Rể:** Nguyễn Mạnh (NGUYEN VAN MANH)
 - **📅 Thời gian tiệc cưới:** 18:00 Thứ Bảy, ngày 19/12/2026 (Đón khách: 17:00, Khai tiệc: 18:00)
@@ -58,10 +62,6 @@ LandingPageThiepCuoiHoa/
 - Chỉ cần nhấp đúp vào file `index.html` hoặc `tao-link.html` để mở trực tiếp trên bất kỳ trình duyệt nào (Chrome, Edge, Safari, Firefox,...).
 
 ### Đưa lên mạng (Online) miễn phí:
-Để bạn bè và người thân có thể mở từ xa trên điện thoại, bạn có thể đưa toàn bộ thư mục này lên các dịch vụ hosting miễn phí:
-1. **GitHub Pages (Khuyên dùng):**
-   - Đẩy toàn bộ thư mục lên một kho lưu trữ GitHub (ví dụ: `thiep-cuoi-hoa`).
-   - Vào Settings > Pages > chọn nhánh `main` / root và bấm Save.
-   - Link thiệp cưới sẽ có dạng: `https://<ten-tai-khoan>.github.io/thiep-cuoi-hoa/`
-2. **Vercel / Netlify:**
-   - Kéo thả toàn bộ thư mục `LandingPageThiepCuoiHoa` vào bảng điều khiển của Netlify hoặc Vercel là có ngay đường link trực tuyến trong vòng 1 phút.
+Website đã được publish qua **GitHub Pages**. Mở link thiệp online ở trên để chia sẻ với khách; vào trang **Tạo link khách mời hàng loạt**, dán danh sách tên (mỗi dòng một tên hoặc cách nhau bằng dấu phẩy), rồi nhấn **Tạo link mời hàng loạt**. Có thể sao chép riêng từng link hoặc cả danh sách.
+
+Mã nguồn và tài nguyên nằm trong repository GitHub ở trên. Khi cần cập nhật website từ máy này, commit thay đổi và push lên nhánh `main`; GitHub Pages sẽ tự build và publish lại.
