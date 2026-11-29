@@ -1,0 +1,7 @@
+# Thư mục clone gốc (đã được trích xuất vào assets)
+thiep.html
+thiep_files/
+images/
+.DS_Store
+Thumbs.db
+__pycache__/

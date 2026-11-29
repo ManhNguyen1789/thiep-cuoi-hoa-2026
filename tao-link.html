@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Công cụ tạo link thiệp cưới cá nhân hóa - Lễ Vu Quy Dương Hoa &amp; Nguyễn Mạnh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #a78555;
+      --gold-dark: #87683b;
+      --gold-light: #c5a880;
+      --cream: #fbf9f5;
+      --dark: #2c2523;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      background: #f4eee3;
+      color: var(--dark);
+      font-family: "Be Vietnam Pro", sans-serif;
+      line-height: 1.6;
+    }
+    .wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(167, 133, 85, 0.3);
+    }
+    h1 {
+      margin: 0 0 6px;
+      color: var(--gold-dark);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(22px, 5vw, 30px);
+    }
+    .subtitle {
+      color: #6e645f;
+      font-size: 14px;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(167, 133, 85, 0.28);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 18px rgba(167, 133, 85, 0.08);
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--gold-dark);
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #dfd8cc;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--dark);
+      background: #fbf9f5;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(167, 133, 85, 0.15);
+    }
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #7a706b;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #bfa075 0%, #947242 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(148, 114, 66, 0.25);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: #ffffff;
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+    .btn-secondary:hover {
+      background: rgba(167, 133, 85, 0.08);
+    }
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 480px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: #fcfbf8;
+      border: 1px solid rgba(167, 133, 85, 0.2);
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .link-item:hover {
+      background: #f7f2e8;
+    }
+    .link-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .guest-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+    .url-text {
+      font-size: 12px;
+      color: #7a706b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .copy-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--gold);
+      color: var(--gold-dark);
+      flex-shrink: 0;
+    }
+    .copy-btn:hover {
+      background: var(--gold);
+      color: #ffffff;
+    }
+    .copy-btn.copied {
+      background: #2b7a4b;
+      border-color: #2b7a4b;
+      color: #ffffff;
+    }
+    .preview-box {
+      margin-top: 14px;
+      background: #fcfbf8;
+      border: 1px dashed var(--gold);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      color: #554a43;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--gold-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>💍 Tạo Link Mời Cưới Cá Nhân Hóa</h1>
+      <p class="subtitle">Thiệp cưới Lễ Vu Quy: Cô dâu Dương Hoa &amp; Chú rể Nguyễn Mạnh</p>
+      <a href="index.html" class="back-link">← Quay lại trang thiệp cưới chính</a>
+    </header>
+
+    <div class="card">
+      <label for="base-url">Đường link gốc trang thiệp cưới:</label>
+      <input type="text" id="base-url" value="" placeholder="Ví dụ: https://duonghoa-thiepcuoi.github.io/ hoặc đường dẫn trang">
+      <p class="hint">Tự động nhận diện đường dẫn hiện tại của bạn. Nếu chạy online, hãy dán domain website chính thức.</p>
+    </div>
+
+    <div class="card">
+      <label for="guest-names">Danh sách khách mời (mỗi người 1 dòng hoặc cách nhau bởi dấu phẩy):</label>
+      <textarea id="guest-names" placeholder="Anh Nam&#10;Chị Lan &amp; Gia đình&#10;Bạn Tuấn (Hội bạn thân)&#10;Gia đình Bác Thành"></textarea>
+      <p class="hint">Mẹo: Bạn có thể sao chép cả cột tên từ file Excel dán vào đây.</p>
+
+      <div class="btn-group">
+        <button type="button" class="btn-primary" id="btn-generate">✨ Tạo link mời hàng loạt</button>
+        <button type="button" class="btn-secondary" id="btn-copy-all">📋 Sao chép toàn bộ danh sách</button>
+        <button type="button" class="btn-secondary" id="btn-example">📝 Điền mẫu thử</button>
+      </div>
+    </div>
+
+    <div class="card" id="results-card" style="display: none;">
+      <div class="stats">
+        <span>Danh sách link đã tạo (<b id="count-display">0</b> khách mời)</span>
+        <span id="copy-status" style="color: #2b7a4b;"></span>
+      </div>
+
+      <div class="results-list" id="results-list"></div>
+
+      <div class="preview-box">
+        <strong>💡 Mẫu tin nhắn gửi kèm link (gợi ý):</strong><br>
+        <i>"Thân gửi [Tên khách], vợ chồng mình trân trọng kính mời [Tên khách] đến dự tiệc mừng Lễ Vu Quy chung vui cùng gia đình vào lúc 18:00 Thứ Bảy 19/12/2026. Mời bạn mở thiệp online tại: [Link_Thiệp] nhé!"</i>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const baseUrlInput = document.getElementById("base-url");
+    const guestNamesInput = document.getElementById("guest-names");
+    const btnGenerate = document.getElementById("btn-generate");
+    const btnCopyAll = document.getElementById("btn-copy-all");
+    const btnExample = document.getElementById("btn-example");
+    const resultsCard = document.getElementById("results-card");
+    const resultsList = document.getElementById("results-list");
+    const countDisplay = document.getElementById("count-display");
+    const copyStatus = document.getElementById("copy-status");
+
+    // Mặc định dùng thư mục của trang công cụ, giữ nguyên cả đường dẫn con
+    // khi website chạy trên GitHub Pages hoặc hosting tương tự.
+    try {
+      baseUrlInput.value = new URL("index.html", window.location.href).href;
+    } catch {
+      baseUrlInput.value = "";
+    }
+
+    let generatedData = [];
+
+    function generate() {
+      let base;
+      try {
+        const parsed = new URL(baseUrlInput.value.trim() || "index.html", window.location.href);
+        parsed.search = "";
+        parsed.hash = "";
+        base = parsed.href;
+        if (!base.endsWith("/") && !base.toLowerCase().endsWith("/index.html")) base += "/";
+      } catch {
+        alert("Đường dẫn gốc chưa hợp lệ.");
+        return;
+      }
+      const rawText = guestNamesInput.value.trim();
+
+      if (!rawText) {
+        alert("Vui lòng nhập ít nhất một tên khách mời!");
+        return;
+      }
+
+      const seen = new Set();
+      const names = rawText
+        .split(/[\n,]+/)
+        .map(n => n.trim())
+        .filter(n => {
+          const key = n.toLocaleLowerCase("vi");
+          if (!n || seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+
+      if (names.length === 0) return;
+
+      generatedData = names.map(name => {
+        const link = `${base}?guest=${encodeURIComponent(name)}`;
+        return { name, link };
+      });
+
+      renderResults();
+    }
+
+    function renderResults() {
+      resultsList.innerHTML = "";
+      countDisplay.textContent = generatedData.length;
+      resultsCard.style.display = "block";
+
+      generatedData.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "link-item";
+        div.innerHTML = `
+          <div class="link-info">
+            <div class="guest-name">${idx + 1}. ${escapeHtml(item.name)}</div>
+            <div class="url-text">${escapeHtml(item.link)}</div>
+          </div>
+          <button type="button" class="copy-btn" data-url="${escapeHtml(item.link)}">Sao chép</button>
+        `;
+        resultsList.appendChild(div);
+      });
+
+      document.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const url = btn.dataset.url;
+          navigator.clipboard.writeText(url).then(() => {
+            const originalText = btn.textContent;
+            btn.textContent = "✓ Đã chép";
+            btn.classList.add("copied");
+            setTimeout(() => {
+              btn.textContent = originalText;
+              btn.classList.remove("copied");
+            }, 2000);
+          });
+        });
+      });
+    }
+
+    btnGenerate.addEventListener("click", generate);
+
+    btnCopyAll.addEventListener("click", () => {
+      if (generatedData.length === 0) {
+        generate();
+      }
+      if (generatedData.length === 0) return;
+
+      const fullText = generatedData
+        .map((item, i) => `${i + 1}. ${item.name}:\n${item.link}`)
+        .join("\n\n");
+
+      navigator.clipboard.writeText(fullText).then(() => {
+        copyStatus.textContent = "✅ Đã sao chép toàn bộ danh sách!";
+        setTimeout(() => { copyStatus.textContent = ""; }, 3000);
+      });
+    });
+
+    btnExample.addEventListener("click", () => {
+      guestNamesInput.value = "Anh Nam & Người thương\nChị Mai (Phòng Marketing)\nBạn Tuấn (Hội bạn thân)\nGia đình Bác Thành\nEm Trang";
+      generate();
+    });
+
+    function escapeHtml(str) {
+      return (str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>

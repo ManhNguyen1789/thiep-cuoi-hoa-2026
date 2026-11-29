@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phát sinh link mời cưới</title>
+  <style>
+    body {font-family: var(--sans-body, "Helvetica", sans-serif); margin: 2rem;}
+    textarea {width: 100%; height: 8rem; margin-bottom: 1rem;}
+    button {padding: 0.5rem 1rem; font-size: 1rem;}
+    .result {margin-top: 1rem; word-break: break-all;}
+    .link-item {margin-bottom: 0.5rem;}
+    .copy-btn {margin-left: 0.5rem;}
+  </style>
+</head>
+<body>
+  <h2>Phát sinh link mời cưới</h2>
+  <p>Nhập danh sách khách mời, mỗi tên cách nhau bằng dấu phẩy hoặc xuống dòng.</p>
+  <textarea id="guestInput" placeholder="Ví dụ: Anh Nam, Chị Lan\nBạn Tuấn"></textarea>
+  <br>
+  <button id="generateBtn">Tạo link</button>
+  <div class="result" id="result"></div>
+
+  <script>
+    const baseUrl = window.location.origin + "/"; // sẽ trỏ tới địa chỉ đang triển khai (GitHub Pages / Netlify …)
+    const generateBtn = document.getElementById('generateBtn');
+    const guestInput = document.getElementById('guestInput');
+    const resultDiv = document.getElementById('result');
+
+    function encodeName(name) {
+      return encodeURIComponent(name.trim());
+    }
+
+    function createLink(name) {
+      return `${baseUrl}?guest=${encodeName(name)}`;
+    }
+
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+
+    generateBtn.addEventListener('click', () => {
+      const raw = guestInput.value.trim();
+      if (!raw) return;
+      const names = raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+      resultDiv.innerHTML = '';
+      names.forEach((name, idx) => {
+        const link = createLink(name);
+        const div = document.createElement('div');
+        div.className = 'link-item';
+        div.innerHTML = `<strong>${idx + 1}. ${name}:</strong> <a href="${link}" target="_blank">${link}</a> <button class="copy-btn" data-link="${link}">Sao chép</button>`;
+        resultDiv.appendChild(div);
+      });
+    });
+
+    resultDiv.addEventListener('click', e => {
+      if (e.target.classList.contains('copy-btn')) {
+        const link = e.target.dataset.link;
+        copyToClipboard(link);
+        e.target.textContent = 'Đã sao chép';
+        setTimeout(() => e.target.textContent = 'Sao chép', 1500);
+      }
+    });
+  </script>
+</body>
+</html>
