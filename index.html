@@ -15,14 +15,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Viaoda+Libre&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=098b721">
+  <link rel="stylesheet" href="styles.css?v=20261130-mobile">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Hiệu ứng cánh hoa / ánh kim rơi nhẹ nhàng -->
-  <canvas id="petals-canvas" aria-hidden="true"></canvas>
-
   <div class="page-shell" id="top">
+    <!-- Hiệu ứng cánh hoa / ánh kim rơi nhẹ nhàng -->
+    <canvas id="petals-canvas" aria-hidden="true"></canvas>
     <!-- Thanh điều khiển nhạc nền nổi -->
     <div class="music-bar">
       <span class="music-icon" aria-hidden="true">♫</span>
@@ -69,6 +68,10 @@
 
       <!-- Khối chào mừng khách mời & nút mở thiệp nằm bên dưới ảnh bìa nghệ thuật -->
       <div class="cover-invitation-card">
+        <button class="open-invite-btn" id="open-invite" type="button">
+          Mở thiệp cưới <span>↓</span>
+        </button>
+
         <!-- Cá nhân hóa tên khách mời -->
         <div class="guest-welcome-card" id="guest-card">
           <p class="guest-eyebrow">TRÂN TRỌNG KÍNH MỜI</p>
@@ -81,10 +84,6 @@
           <b class="day">19</b>
           <span class="month-year">THÁNG 12 · 2026</span>
         </div>
-
-        <button class="open-invite-btn" id="open-invite" type="button">
-          Mở thiệp cưới <span>↓</span>
-        </button>
       </div>
     </header>
 

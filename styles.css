@@ -83,7 +83,7 @@ button, input, select, textarea {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 99;
+  z-index: 0;
 }
 
 /* SHELL BỌC TRANG - Nền cẩm thạch ngọc bích / ivory marble tự nhiên */
@@ -100,7 +100,14 @@ button, input, select, textarea {
   color: rgb(30, 30, 30);
   min-height: 100vh;
   position: relative;
+  isolation: isolate;
   box-shadow: 0 0 45px rgba(0, 0, 0, 0.12);
+}
+
+/* Keep the decorative canvas behind every page section and its text. */
+.page-shell > :not(#petals-canvas) {
+  position: relative;
+  z-index: 1;
 }
 
 @media (min-width: 768px) {
@@ -357,7 +364,11 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12px 20px 32px;
+  padding: 16px 20px 32px;
+}
+
+.cover-invitation-card .open-invite-btn {
+  margin-bottom: 20px;
 }
 
 /* THẺ CÁ NHÂN HÓA KHÁCH MỜI - trên cover footer */
@@ -478,13 +489,13 @@ button, input, select, textarea {
 }
 
 /* Giữ họa tiết hoa phía sau nội dung, nhất là khi các thẻ hẹp trên điện thoại. */
-.family-section > .leaf-decor {
+.card-panel > .leaf-decor {
   z-index: 0;
 }
 
-.family-section > :not(.leaf-decor) {
+.card-panel > :not(.leaf-decor) {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 /* TIÊU ĐỀ SECTION CHUẨN CẨM THẠCH VÀNG */
@@ -542,7 +553,7 @@ button, input, select, textarea {
 }
 
 .family-role {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.15em;
   color: var(--gold);
@@ -551,13 +562,13 @@ button, input, select, textarea {
 
 .parents-title {
   font-family: var(--serif-title);
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text-muted);
 }
 
 .parents-name {
   font-family: var(--serif-display);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text-dark);
   line-height: 1.4;
@@ -565,7 +576,7 @@ button, input, select, textarea {
 }
 
 .family-address {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--text-muted);
   line-height: 1.4;
 }
@@ -1581,4 +1592,119 @@ button, input, select, textarea {
   background: rgba(0, 0, 0, 0.5);
   padding: 4px 14px;
   border-radius: 20px;
+}
+
+/* Small screens: give the two family cards full reading width and preserve
+   legible type when the page is zoomed or viewed on a narrow phone. */
+@media (max-width: 600px) {
+  .card-panel {
+    padding: 30px clamp(14px, 4vw, 20px);
+  }
+
+  .section-badge {
+    gap: 8px;
+  }
+
+  .section-badge .badge-line {
+    width: clamp(18px, 7vw, 40px);
+    flex: 0 0 auto;
+  }
+
+  .section-badge h2 {
+    font-size: clamp(18px, 5vw, 21px);
+    letter-spacing: 0.08em;
+  }
+
+  .family-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    max-width: 420px;
+    margin: 20px auto 26px;
+  }
+
+  .family-box {
+    padding: 18px 16px;
+  }
+
+  .family-center-seal {
+    grid-row: 2;
+  }
+
+  .family-center-seal .ring-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .groom-side {
+    grid-row: 3;
+  }
+
+  .family-role {
+    font-size: 13px;
+  }
+
+  .parents-title {
+    font-size: 17px;
+  }
+
+  .parents-name {
+    font-size: clamp(17px, 4.8vw, 19px);
+  }
+
+  .family-address {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .announcement-banner {
+    padding: 20px 14px;
+  }
+
+  .ann-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+  }
+
+  .ann-couple {
+    font-size: clamp(24px, 7vw, 30px);
+    line-height: 1.35;
+  }
+
+  .guest-eyebrow,
+  .music-bar button {
+    font-size: 12px;
+  }
+
+  .cover-invitation-card {
+    padding: 14px 16px 28px;
+  }
+
+  .cover-invitation-card .open-invite-btn {
+    min-height: 48px;
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cover-name {
+    width: 38%;
+  }
+
+  .cover-fullname {
+    font-size: 18px;
+  }
+
+  .cover-role {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

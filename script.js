@@ -400,6 +400,7 @@ function initGallery() {
   if (dialog) dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
 
   window.addEventListener("keydown", e => {
+    if (!dialog || !dialog.open) return;
     if (e.key === "ArrowLeft") goTo(currentIndex - 1);
     if (e.key === "ArrowRight") goTo(currentIndex + 1);
   });
@@ -409,7 +410,7 @@ function initGallery() {
     const startAutoSlide = () => {
         if (autoSlideInterval) return;
         autoSlideInterval = setInterval(() => {
-            document.getElementById("gallery-next").click();
+            if (!dialog || !dialog.open) goTo(currentIndex + 1);
         }, 3000);          // 3 giây mỗi slide (có thể điều chỉnh)
     };
     const stopAutoSlide = () => {
@@ -527,14 +528,11 @@ function initRSVP() {
 
     const message = `[Xác nhận tham dự cưới]\nKhách mời: ${name}\nPhản hồi: ${responseText}\nSố lượng: ${count} người\nGửi đến cô dâu Dương Hoa & chú rể Nguyễn Mạnh!`;
 
-    navigator.clipboard.writeText(message).then(() => {
+    copyText(message).then((copied) => {
       if (feedback) {
-        feedback.innerHTML = `✅ <b>Đã sao chép phản hồi!</b><br>Bạn có thể dán (Paste) để gửi ngay cho cô dâu Dương Hoa qua Zalo hoặc tin nhắn nhé.`;
-        feedback.style.color = "#2b7a4b";
-      }
-    }).catch(() => {
-      if (feedback) {
-        feedback.innerHTML = `Cảm ơn <b>${name}</b> đã phản hồi! Chúc bạn luôn vui vẻ.`;
+        feedback.textContent = copied
+          ? "✅ Đã sao chép phản hồi! Bạn có thể dán vào Zalo hoặc tin nhắn để gửi cho cô dâu chú rể."
+          : `Cảm ơn ${name} đã phản hồi! Hãy gửi nội dung xác nhận qua Zalo hoặc tin nhắn nhé.`;
         feedback.style.color = "#2b7a4b";
       }
     });
@@ -639,13 +637,35 @@ function initGiftEnvelope() {
   if (copyBtn && accNum) {
     copyBtn.addEventListener("click", () => {
       const text = accNum.textContent.trim();
-      navigator.clipboard.writeText(text).then(() => {
+      copyText(text).then((copied) => {
         const origText = copyBtn.textContent;
-        copyBtn.textContent = "✅ Đã sao chép số tài khoản!";
+        copyBtn.textContent = copied ? "✅ Đã sao chép số tài khoản!" : "Không thể sao chép tự động";
         setTimeout(() => {
           copyBtn.textContent = origText;
         }, 2500);
       });
     });
   }
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to the compatibility method below.
+    }
+  }
+
+  const helper = document.createElement("textarea");
+  helper.value = text;
+  helper.setAttribute("readonly", "");
+  helper.style.position = "fixed";
+  helper.style.opacity = "0";
+  document.body.appendChild(helper);
+  helper.select();
+  const copied = document.execCommand("copy");
+  helper.remove();
+  return copied;
 }
