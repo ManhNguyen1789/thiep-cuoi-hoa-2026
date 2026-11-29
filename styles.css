@@ -477,6 +477,16 @@ button, input, select, textarea {
   overflow: hidden;
 }
 
+/* Giữ họa tiết hoa phía sau nội dung, nhất là khi các thẻ hẹp trên điện thoại. */
+.family-section > .leaf-decor {
+  z-index: 0;
+}
+
+.family-section > :not(.leaf-decor) {
+  position: relative;
+  z-index: 1;
+}
+
 /* TIÊU ĐỀ SECTION CHUẨN CẨM THẠCH VÀNG */
 .section-badge {
   display: flex;
