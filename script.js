@@ -4,29 +4,25 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. CÁ NHÂN HÓA KHÁCH MỜI QUA URL
-  initGuestPersonalization();
+  const features = [
+    ["Cá nhân hóa khách mời", initGuestPersonalization],
+    ["Nhạc nền và nút mở thiệp", initAudioAndScroll],
+    ["Hiệu ứng cánh hoa", initPetalsCanvas],
+    ["Album ảnh cưới", initGallery],
+    ["Đồng hồ và lịch", initCountdownAndCalendar],
+    ["Xác nhận tham dự", initRSVP],
+    ["Sổ lưu bút", initGuestbook],
+    ["Hộp quà và sao chép tài khoản", initGiftEnvelope],
+  ];
 
-  // 2. NHẠC NỀN & NÚT MỞ THIỆP
-  initAudioAndScroll();
-
-  // 3. HIỆU ỨNG CÁNH HOA / ÁNH KIM RƠI
-  initPetalsCanvas();
-
-  // 4. ALBUM ẢNH CƯỚI (CAROUSEL & LIGHTBOX)
-  initGallery();
-
-  // 5. ĐỒNG HỒ ĐẾM NGƯỢC & BỘ LỊCH THÁNG 12/2026
-  initCountdownAndCalendar();
-
-  // 6. FORM XÁC NHẬN THAM DỰ (RSVP)
-  initRSVP();
-
-  // 7. SỔ LƯU BÚT (LOCAL STORAGE)
-  initGuestbook();
-
-  // 8. HỘP QUÀ MỪNG & SAO CHÉP STK
-  initGiftEnvelope();
+  // Keep one feature's initialization error from disabling the rest of the invite.
+  features.forEach(([name, initialize]) => {
+    try {
+      initialize();
+    } catch (error) {
+      console.error(`Không thể khởi tạo tính năng: ${name}`, error);
+    }
+  });
 });
 
 /* ========================================================
@@ -329,7 +325,7 @@ function initGallery() {
       if (instant) {
         item.el.style.transition = "none";
       } else {
-        item.el.style.transition = "transform 1100ms ease-in-out, opacity 1100ms ease-in-out";
+        item.el.style.transition = "transform 1500ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 1500ms ease-in-out";
       }
 
       // Active item
@@ -358,7 +354,7 @@ function initGallery() {
   // Sau đó bật transition
   requestAnimationFrame(() => {
     items.forEach(item => {
-      item.el.style.transition = "transform 1100ms ease-in-out, opacity 1100ms ease-in-out";
+      item.el.style.transition = "transform 1500ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 1500ms ease-in-out";
     });
   });
 
@@ -411,7 +407,7 @@ function initGallery() {
         if (autoSlideInterval) return;
         autoSlideInterval = setInterval(() => {
             if (!dialog || !dialog.open) goTo(currentIndex + 1);
-        }, 3000);          // 3 giây mỗi slide (có thể điều chỉnh)
+        }, 5000);          // Giữ ảnh lâu hơn để chuyển slide thư thái hơn.
     };
     const stopAutoSlide = () => {
         if (autoSlideInterval) {
@@ -547,11 +543,14 @@ function initGuestbook() {
   const wishesList = document.getElementById("wishes-list");
 
   const storageKey = "wedding_wishes_duonghoa_2026";
+  const defaultWishes = [];
 
   function getWishes() {
     try {
       const data = localStorage.getItem(storageKey);
-      return data ? JSON.parse(data) : defaultWishes;
+      if (!data) return defaultWishes;
+      const wishes = JSON.parse(data);
+      return Array.isArray(wishes) ? wishes : defaultWishes;
     } catch {
       return defaultWishes;
     }

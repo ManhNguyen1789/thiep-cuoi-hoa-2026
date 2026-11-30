@@ -76,6 +76,10 @@ button, input, select, textarea {
   font-family: inherit;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* HIỆU ỨNG CANVAS RƠI (ÁNH KIM / CÁNH HOA) */
 #petals-canvas {
   position: fixed;
@@ -640,7 +644,7 @@ button, input, select, textarea {
 .gallery-section {
   position: relative;
   padding: 32px 0 28px;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .gallery-heading {
@@ -686,8 +690,7 @@ button, input, select, textarea {
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   cursor: pointer;
-  /* Transition mượt như gốc 1100ms */
-  transition: transform 1100ms ease-in-out, opacity 1100ms ease-in-out, z-index 0ms;
+  transition: transform 1500ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 1500ms ease-in-out, z-index 0ms;
   aspect-ratio: 2/3;
 }
 
@@ -1471,9 +1474,12 @@ button, input, select, textarea {
   left: 50%;
   transform: translateX(-50%);
   z-index: 80;
+  width: max-content;
+  max-width: calc(100vw - 24px);
   display: flex;
   align-items: center;
   gap: 10px;
+  white-space: nowrap;
   background: rgba(44, 37, 35, 0.9);
   color: #ffffff;
   padding: 8px 16px;
@@ -1492,6 +1498,8 @@ button, input, select, textarea {
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .scroll-controls #scroll-stop {
