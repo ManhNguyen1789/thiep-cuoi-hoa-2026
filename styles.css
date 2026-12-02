@@ -1445,7 +1445,7 @@ button, input, select, textarea {
 
 .footer-couple {
   font-family: var(--script-name);
-  font-size: 32px;
+  font-size: 25px;
   color: var(--gold-dark);
   margin: 14px 0 20px;
 }
