@@ -1695,16 +1695,89 @@ button, input, select, textarea {
 }
 
 @media (max-width: 360px) {
+  .announcement-banner {
+    background: rgba(250, 247, 239, 0.94);
+  }
+
+  .section-badge {
+    gap: 6px;
+  }
+
+  .section-badge .badge-line {
+    width: clamp(12px, 5vw, 18px);
+  }
+
+  .section-badge h2 {
+    font-size: clamp(16px, 5.2vw, 18px);
+    letter-spacing: 0.04em;
+  }
+
   .cover-name {
     width: 38%;
   }
 
   .cover-fullname {
-    font-size: 18px;
+    font-size: clamp(15px, 5.3vw, 18px);
   }
 
   .cover-role {
     font-size: 12px;
+  }
+
+  .cover-datetime {
+    gap: 6px;
+  }
+
+  .cover-datetime .dow,
+  .cover-datetime .month-year,
+  .party-calendar-date .p-dow,
+  .party-calendar-date .p-month {
+    font-size: clamp(11px, 3.8vw, 12px);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .party-calendar-date {
+    gap: 6px;
+  }
+
+  .countdown-wrapper {
+    padding: 18px 10px;
+  }
+
+  .countdown-boxes {
+    gap: 3px;
+  }
+
+  .count-box {
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 8px 1px;
+  }
+
+  .count-box b {
+    font-size: clamp(18px, 6.5vw, 21px);
+  }
+
+  .count-box span {
+    font-size: 9px;
+  }
+
+  .countdown-boxes .colon {
+    font-size: 14px;
+  }
+
+  .venue-section {
+    padding-inline: 16px;
+  }
+
+  .venue-heading {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: clamp(16px, 5.6vw, 18px);
+    letter-spacing: 0.015em;
+    line-height: 1.25;
   }
 }
 
